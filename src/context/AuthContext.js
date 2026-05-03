@@ -14,6 +14,7 @@ export const AuthProvider = ({ children }) => {
       const response = await client.post('/auth/login', { email, password });
       const { token, ...userData } = response.data;
       await SecureStore.setItemAsync('userToken', token);
+      await SecureStore.setItemAsync('userData', JSON.stringify(userData));
       setUser(userData);
     } catch (e) {
       console.error(e);
@@ -31,6 +32,7 @@ export const AuthProvider = ({ children }) => {
       const response = await client.post('/auth/register', { name, email, password, phone });
       const { token, ...userData } = response.data;
       await SecureStore.setItemAsync('userToken', token);
+      await SecureStore.setItemAsync('userData', JSON.stringify(userData));
       setUser(userData);
     } catch (e) {
       console.error(e);
@@ -45,6 +47,7 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
     setIsLoading(true);
     await SecureStore.deleteItemAsync('userToken');
+    await SecureStore.deleteItemAsync('userData');
     setUser(null);
     setIsLoading(false);
   };
@@ -53,10 +56,10 @@ export const AuthProvider = ({ children }) => {
     try {
       setIsLoading(true);
       let userToken = await SecureStore.getItemAsync('userToken');
-      // Verify token logic here if needed or fetch user
-      if (userToken) {
-        // Just setting a dummy user object to true for auth state
-        setUser({ token: userToken }); 
+      let userDataStr = await SecureStore.getItemAsync('userData');
+      
+      if (userToken && userDataStr) {
+        setUser(JSON.parse(userDataStr)); 
       }
     } catch (e) {
       console.log(`isLoggedIn in error ${e}`);

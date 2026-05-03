@@ -14,6 +14,8 @@ const DashboardScreen = () => {
         <Text style={styles.cardTitle}>Account Overview</Text>
         <Text style={styles.cardText}>Email: {user?.email}</Text>
         <Text style={styles.cardText}>Role: {user?.role}</Text>
+        <Text style={[styles.cardText, {fontSize: 10, marginTop: 10}]}>DEBUG DATA:</Text>
+        <Text style={[styles.cardText, {fontSize: 10}]}>{JSON.stringify(user)}</Text>
       </View>
 
       <TouchableOpacity style={styles.button} onPress={logout}>
